@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>LedgerFlow — Accounts & Finance</title>
+<style>
+:root{--ink:#20252b;--muted:#727b84;--line:#e7eaee;--teal:#08a9bd;--teal-dark:#078b9c;--bg:#f6f8fa;--card:#fff;--shadow:0 3px 12px #1b273014;--green:#159b62;--red:#d9534f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 7px #00000008}.menu{border:0;background:none;font-size:24px;color:#68717a;padding:4px}.brand{font-size:21px;font-weight:750;letter-spacing:-.5px}.brand span{color:var(--teal)}.top-actions{margin-left:auto;display:flex;gap:10px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:#56616b}.layout{display:flex;max-width:1500px;margin:auto}.sidebar{width:235px;flex-shrink:0;padding:22px 14px;background:#fff;border-right:1px solid var(--line);min-height:calc(100vh - 68px)}.nav-label{font-size:11px;color:#9aa2aa;font-weight:700;letter-spacing:1px;padding:12px 12px 7px}.nav{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#58636e;margin:2px 0}.nav:hover,.nav.active{background:#eaf8fa;color:#078c9d;font-weight:650}.nav .ico{width:22px;text-align:center;font-size:18px}.main{min-width:0;flex:1;padding:28px 30px 60px}.page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:23px;flex-wrap:wrap}.page-head h1{font-size:25px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px;margin-top:4px}.primary{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:650;box-shadow:0 3px 8px #08a9bd2c}.primary:hover{background:var(--teal-dark)}.secondary{border:1px solid var(--line);background:#fff;color:#4f5b65;border-radius:9px;padding:10px 14px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.stat,.panel,.account-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-value{font-size:24px;font-weight:750;margin-top:8px;letter-spacing:-.5px}.stat-foot{font-size:12px;color:#929ba4;margin-top:5px}.dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e8f8fa;color:var(--teal);font-size:18px}.grid-two{display:grid;grid-template-columns:1.3fr 1fr;gap:17px;margin-bottom:17px}.panel{padding:20px;margin-bottom:17px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px;flex-wrap:wrap}.panel h2{font-size:17px;margin:0}.panel select{border:1px solid var(--line);background:white;border-radius:8px;padding:8px;color:#606b75}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar input{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:var(--ink);min-width:200px;outline:none}.toolbar input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #08a9bd18}.chart-area{height:190px;display:flex;align-items:end;gap:12px;padding:10px 8px 0;border-bottom:1px solid var(--line)}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;color:#87919a;font-size:11px}.bar{width:min(35px,65%);border-radius:7px 7px 0 0;background:#83d5dc;min-height:3px}.bar.alt{background:#f1b36e}.legend{display:flex;gap:18px;font-size:12px;color:#7a858e;margin-top:12px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.ring-wrap{display:flex;align-items:center;gap:22px;min-height:175px}.ring{width:145px;height:145px;border-radius:50%;background:conic-gradient(var(--teal) 0 65%,#f1b36e 65% 100%);position:relative;flex-shrink:0}.ring:after{content:"";position:absolute;inset:29px;border-radius:50%;background:#fff}.ring-legend{display:grid;gap:13px;font-size:13px;color:#66717b}.ring-legend b{display:block;color:var(--ink);font-size:15px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.list{display:grid}.list-row{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid #eff1f3}.list-row:last-child{border:0}.list-icon{width:38px;height:38px;display:grid;place-items:center;background:#f0f4f6;border-radius:10px;font-size:18px}.list-info{flex:1;min-width:0}.list-info strong{display:block;font-size:14px}.list-info small{color:#89929a}.amount{font-weight:700;white-space:nowrap}.muted{color:var(--muted)}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:600px}.table th{text-align:left;font-size:12px;color:#89929a;font-weight:650;padding:12px;border-bottom:1px solid var(--line)}.table td{padding:14px 12px;border-bottom:1px solid #eff1f3;font-size:14px}.table tr:last-child td{border-bottom:0}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#eaf8f1;color:#168653;font-weight:650;white-space:nowrap;display:inline-block}.pill.red{background:#fff0ef;color:#c84f4b}.pill.teal{background:#eaf8fa;color:#078c9d}.pill.amber{background:#fff6e8;color:#b86b14}.pill.slate{background:#f0f3f6;color:#515d68}.row-actions{display:flex;gap:7px}.small-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;color:#69737c}.empty{text-align:center;padding:42px 12px;color:#89939c}.empty .empty-ico{font-size:38px;margin-bottom:8px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#626d76;font-weight:600}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe4e8;border-radius:9px;padding:11px 12px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #08a9bd18}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.entry-box{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.entry-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px}.entry-grid{display:grid;grid-template-columns:1.5fr 1fr .8fr auto;gap:10px;align-items:end}.fab{position:fixed;right:28px;bottom:25px;width:54px;height:54px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:27px;box-shadow:0 5px 18px #08a9bd55;display:none}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#202a31;color:white;padding:11px 17px;border-radius:9px;z-index:20;box-shadow:var(--shadow)}.hidden{display:none!important}.balance{font-size:25px;font-weight:750}.balance small{font-size:13px;font-weight:500;color:#929ba4}.section-title{font-size:16px;font-weight:700;margin:24px 0 10px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two{grid-template-columns:1fr}.sidebar{width:205px}.main{padding:24px 20px}}
+@media(max-width:700px){.topbar{height:60px;padding:0 14px}.brand{font-size:19px}.layout{display:block}.sidebar{position:fixed;z-index:10;top:60px;bottom:0;left:0;width:255px;transform:translateX(-105%);transition:.22s;box-shadow:8px 0 30px #0002}.sidebar.open{transform:translateX(0)}.main{padding:20px 14px 80px}.page-head{align-items:flex-start}.page-head h1{font-size:22px}.cards{gap:10px}.stat{padding:14px}.stat-value{font-size:20px}.panel{padding:16px}.ring-wrap{gap:14px}.ring{width:115px;height:115px}.ring:after{inset:24px}.entry-grid{grid-template-columns:1fr 1fr}.entry-grid .field:first-child{grid-column:1/-1}.fab{display:block}.page-head .primary{padding:9px 11px;font-size:13px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{width:100%}.toolbar select,.toolbar input{flex:1;min-width:140px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><button class="menu" id="menuBtn" aria-label="Menu">☰</button><div class="brand">Ledger<span>Flow</span></div><div class="top-actions"><button class="icon-btn" id="exportBtn" title="Export backup">⇩ Export</button><button class="icon-btn" id="refreshBtn" title="Refresh">↻</button></div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="nav-label">WORKSPACE</div>
+<button class="nav active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+<button class="nav" data-page="journal"><span class="ico">▤</span> Journal Vouchers</button>
+<div class="nav-label">SALES & PURCHASE</div>
+<button class="nav" data-page="sales-invoice"><span class="ico">↗</span> Sales Book — Invoice</button>
+<button class="nav" data-page="sales-challan"><span class="ico">▤</span> Sales Book — Challan</button>
+<button class="nav" data-page="purchase-invoice"><span class="ico">↙</span> Purchase Book — Invoice</button>
+<button class="nav" data-page="purchase-challan"><span class="ico">▤</span> Purchase Book — Challan</button>
+<button class="nav" data-page="stock-pnl"><span class="ico">◫</span> Stock P&amp;L</button>
+<div class="nav-label">ACCOUNTS</div>
+<button class="nav" data-page="bank"><span class="ico">▥</span> Bank Accounts</button>
+<button class="nav" data-page="custom"><span class="ico">◫</span> Custom Accounts</button>
+<button class="nav" data-page="loans"><span class="ico">⇄</span> Loans & Advances</button>
+<div class="nav-label">MANAGE</div>
+<button class="nav" data-page="transactions"><span class="ico">☷</span> All Transactions</button>
+<button class="nav" data-page="settings"><span class="ico">⚙</span> Settings & Backup</button>
+</aside>
+<main class="main" id="main"></main>
+</div>
+</div>
+<div id="toastHost"></div>
+<button class="fab" id="fab">＋</button>
+<script>
+const KEY='ledgerflow_v1';
+const seed={accounts:[
+{id:'cash',name:'Cash on hand',type:'cash',balance:89750},
+{id:'bank1',name:'My bank account',type:'bank',balance:9731},
+{id:'bank2',name:'Savings account',type:'bank',balance:900},
+{id:'cc',name:'Credit card',type:'credit',balance:0},
+{id:'owner1',name:'Owner 1',type:'equity',balance:0},
+{id:'owner2',name:'Owner 2',type:'equity',balance:0}],
+transactions:[
+{id:'t1',date:'2026-12-30',title:'Stock purchase',account:'cash',type:'expense',amount:500,notes:'Office supplies'},
+{id:'t2',date:'2026-12-28',title:'Sale - PAZAL',account:'bank1',type:'income',amount:12000,notes:''},
+{id:'t3',date:'2026-12-27',title:'Sale - PAZAL GS',account:'bank2',type:'income',amount:2000,notes:''},
+{id:'t4',date:'2026-12-26',title:'Purchase - PAZAL',account:'cash',type:'expense',amount:11250,notes:''},
+{id:'t5',date:'2026-12-25',title:'Purchase - PAZAL GS',account:'cash',type:'expense',amount:1875,notes:''}],
+loans:[],documents:[]};
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){db=structuredClone(seed)}
+if(!Array.isArray(db.accounts))db.accounts=structuredClone(seed.accounts);
+if(!Array.isArray(db.transactions))db.transactions=structuredClone(seed.transactions);
+if(!Array.isArray(db.loans))db.loans=[];
+if(!Array.isArray(db.documents))db.documents=[];
+let page='dashboard';
+let txnFilter='all';
+let txnSearch='';
+const money=n=>'₹ '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const formatQtyPerBox=(qty,boxes)=>{const q=Number(qty||0),b=Number(boxes||0);if(b<=0)return '—';const val=q/b;return Number.isInteger(val)?val.toLocaleString('en-IN'):val.toLocaleString('en-IN',{maximumFractionDigits:2})};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(err){console.error('LedgerFlow save failed',err);toast('Could not save. Check browser storage settings or available space.');return false}};
+const acc=id=>db.accounts.find(a=>a.id===id);
+function toast(msg){const h=document.getElementById('toastHost');h.innerHTML=`<div class="toast">${esc(msg)}</div>`;setTimeout(()=>h.innerHTML='',2400)}
+function setPage(p){page=p;document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));document.getElementById('sidebar').classList.remove('open');render()}
+function head(title,sub,action=''){return `<div class="page-head"><div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>${action}</div>`}
+function panel(title,content,extra=''){return `<section class="panel"><div class="panel-head"><h2>${title}</h2>${extra}</div>${content}</section>`}
+function total(type){return db.transactions.filter(t=>t.type===type).reduce((s,t)=>s+Number(t.amount),0)}
+
+function getAllLedgerEntries(){
+  const entries=[];
+  const txns=Array.isArray(db.transactions)?db.transactions:[];
+  for(const t of txns){
+    const isJournal=t.kind==='journal';
+    const dir=t.type==='income'?'income':'expense';
+    entries.push({
+      source:'transaction',
+      refId:String(t.id??''),
+      date:String(t.date||''),
+      ledgerKey:isJournal?'journal':'transaction',
+      ledgerLabel:isJournal?'Journal Voucher':(dir==='income'?'Income':'Expense'),
+      pillClass:isJournal?'teal':(dir==='income'?'':'red'),
+      title:String(t.title||''),
+      sub:String(t.notes||''),
+      party:String(acc(t.account)?.name||'—'),
+      dir,
+      amount:Number(t.amount||0),
+      canPrint:false,
+      sortKey:String(t.id??'')
+    });
+  }
+  const docs=Array.isArray(db.documents)?db.documents:[];
+  for(const d of docs){
+    const isSale=d.direction==='sales';
+    const isInvoice=d.docType==='invoice';
+    const ledgerKey=`${d.direction}-${d.docType}`;
+    const ledgerLabel=`${isSale?'Sales':'Purchase'} ${isInvoice?'Invoice':'Challan'}`;
+    const pillClass=isInvoice?(isSale?'':'red'):(isSale?'teal':'amber');
+    const qty=Number(d.qty||0);
+    const boxes=Number(d.boxes||0);
+    const amt=Number(d.amount ?? qty*Number(d.rate||0));
+    const meta=[`${qty.toLocaleString('en-IN')} qty`];
+    if(boxes>0)meta.push(`${boxes.toLocaleString('en-IN')} box (${formatQtyPerBox(qty,boxes)}/box)`);
+    if(d.notes)meta.push(String(d.notes));
+    entries.push({
+      source:'document',
+      refId:String(d.id??''),
+      date:String(d.date||''),
+      ledgerKey,
+      ledgerLabel,
+      pillClass,
+      title:`${d.number?d.number+' — ':''}${String(d.item||'')}`,
+      sub:meta.join(' · '),
+      party:String(d.party||'—'),
+      dir:isSale?'income':'expense',
+      amount:amt,
+      canPrint:true,
+      sortKey:String(d.id??'')
+    });
+  }
+  const loans=Array.isArray(db.loans)?db.loans:[];
+  for(const l of loans){
+    const lt=String(l.type||'').toLowerCase();
+    const isReceived=lt.includes('received')||lt.includes('receipt');
+    entries.push({
+      source:'loan',
+      refId:String(l.id??''),
+      date:String(l.date||''),
+      ledgerKey:'loan',
+      ledgerLabel:isReceived?'Loan Received':'Loan Given',
+      pillClass:isReceived?'slate':'amber',
+      title:String(l.type||'Loan / Advance'),
+      sub:String(l.note||''),
+      party:String(l.party||'—'),
+      dir:isReceived?'income':'expense',
+      amount:Number(l.amount||0),
+      canPrint:false,
+      sortKey:String(l.id??'')
+    });
+  }
+  return entries.sort((a,b)=>b.date.localeCompare(a.date)||b.sortKey.localeCompare(a.sortKey));
+}
+
+function getFilteredLedgerEntries(){
+  const q=String(txnSearch||'').trim().toLowerCase();
+  return getAllLedgerEntries().filter(e=>{
+    if(txnFilter!=='all'&&e.ledgerKey!==txnFilter)return false;
+    if(!q)return true;
+    return [e.date,e.ledgerLabel,e.title,e.sub,e.party,String(e.amount)].some(v=>String(v||'').toLowerCase().includes(q));
+  });
+}
+
+function renderAllTxnParts(){
+  const items=getFilteredLedgerEntries();
+  const totalIn=items.filter(e=>e.dir==='income').reduce((s,e)=>s+e.amount,0);
+  const totalOut=items.filter(e=>e.dir==='expense').reduce((s,e)=>s+e.amount,0);
+  const net=totalIn-totalOut;
+  const statsHtml=`<div class="cards">
+    <div class="stat"><div class="stat-top">Total Entries <span class="dot">☷</span></div><div class="stat-value">${items.length.toLocaleString('en-IN')}</div><div class="stat-foot">${txnFilter==='all'?'Across all ledgers':'Filtered entries'}</div></div>
+    <div class="stat"><div class="stat-top">Total In / Credit <span class="dot">↗</span></div><div class="stat-value" style="color:var(--green)">${money(totalIn)}</div><div class="stat-foot">Income, sales &amp; loans recd</div></div>
+    <div class="stat"><div class="stat-top">Total Out / Debit <span class="dot">↘</span></div><div class="stat-value" style="color:var(--red)">${money(totalOut)}</div><div class="stat-foot">Expenses, purchases &amp; loans given</div></div>
+    <div class="stat"><div class="stat-top">Net Flow <span class="dot">◈</span></div><div class="stat-value" style="color:${net>=0?'var(--green)':'var(--red)'}">${net>=0?'+':'−'}${money(Math.abs(net))}</div><div class="stat-foot">In minus out</div></div>
+  </div>`;
+  const rowsHtml=items.map(e=>{
+    const delAttr=e.source==='document'
+      ?`data-delete-document="${esc(e.refId)}"`
+      :e.source==='loan'
+        ?`data-delete-loan="${esc(e.refId)}"`
+        :`data-delete-transaction="${esc(e.refId)}"`;
+    const printBtn=e.canPrint?`<button type="button" class="small-btn" data-print-document="${esc(e.refId)}">Print</button>`:'';
+    return `<tr>
+      <td>${esc(e.date)}</td>
+      <td><span class="pill ${e.pillClass}">${esc(e.ledgerLabel)}</span></td>
+      <td><b>${esc(e.title)}</b>${e.sub?`<br><span class="muted">${esc(e.sub)}</span>`:''}</td>
+      <td>${esc(e.party)}</td>
+      <td class="amount" style="color:${e.dir==='income'?'var(--green)':'var(--red)'}">${e.dir==='income'?'+':'−'}${money(e.amount)}</td>
+      <td><div class="row-actions">${printBtn}<button type="button" class="small-btn" ${delAttr}>Delete</button></div></td>
+    </tr>`;
+  }).join('')||`<tr><td colspan="6"><div class="empty">No entries found for this filter.</div></td></tr>`;
+  const tableHtml=`<div class="table-wrap"><table class="table"><thead><tr><th>DATE</th><th>LEDGER</th><th>DESCRIPTION / DETAILS</th><th>ACCOUNT / PARTY</th><th>AMOUNT</th><th>ACTION</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+  return {statsHtml,tableHtml};
+}
+
+function updateAllTransactionsView(){
+  const sEl=document.getElementById('allTxnStats');
+  const tEl=document.getElementById('allTxnTable');
+  if(!sEl||!tEl){render();return;}
+  const {statsHtml,tableHtml}=renderAllTxnParts();
+  sEl.innerHTML=statsHtml;
+  tEl.innerHTML=tableHtml;
+}
+
+function getStockCollection(docTypeFilter='invoice'){
+  const map=new Map();
+  const docs=Array.isArray(db.documents)?db.documents:[];
+  for(const d of docs){
+    if(d.docType!==docTypeFilter)continue;
+    const rawName=String(d.item||'').trim();
+    if(!rawName)continue;
+    const key=rawName.toLowerCase();
+    if(!map.has(key)){
+      map.set(key,{
+        item:rawName,
+        buyQty:0,buyBoxes:0,buyAmount:0,
+        sellQty:0,sellBoxes:0,sellAmount:0
+      });
+    }
+    const row=map.get(key);
+    const qty=Number(d.qty||0);
+    const boxes=Number(d.boxes||0);
+    const amt=Number(d.amount ?? qty*Number(d.rate||0));
+    if(d.direction==='purchase'){
+      row.buyQty+=qty;
+      row.buyBoxes+=boxes;
+      row.buyAmount+=amt;
+    }else if(d.direction==='sales'){
+      row.sellQty+=qty;
+      row.sellBoxes+=boxes;
+      row.sellAmount+=amt;
+    }
+  }
+  return [...map.values()].map(r=>{
+    const avgBuy=r.buyQty>0?r.buyAmount/r.buyQty:0;
+    const avgSell=r.sellQty>0?r.sellAmount/r.sellQty:0;
+    const remainingQty=r.buyQty-r.sellQty;
+    const remainingBoxes=r.buyBoxes-r.sellBoxes;
+    const netPnl=r.sellAmount-r.buyAmount;
+    const status=r.buyQty===0?'Sold without purchase':r.sellQty===0?'In stock':netPnl>=0?'Profit':'Loss';
+    return {...r,avgBuy,avgSell,remainingQty,remainingBoxes,netPnl,status};
+  }).sort((a,b)=>a.item.localeCompare(b.item));
+}
+function stockLedgerTable(rows,emptyText){
+  return `<div class="table-wrap"><table class="table"><thead><tr><th>ITEM / STOCK</th><th>PURCHASE QTY (BOX)</th><th>AVG BUY RATE</th><th>SELL QTY (BOX)</th><th>AVG SELL RATE</th><th>BALANCE QTY (BOX)</th><th>NET P&amp;L</th><th>STATUS</th></tr></thead><tbody>${rows.map(r=>`<tr>
+    <td><b>${esc(r.item)}</b></td>
+    <td>${r.buyQty.toLocaleString('en-IN')} <span class="muted">(${r.buyBoxes.toLocaleString('en-IN')} box)</span><br><span class="muted">${money(r.buyAmount)}</span></td>
+    <td>${money(r.avgBuy)}</td>
+    <td>${r.sellQty.toLocaleString('en-IN')} <span class="muted">(${r.sellBoxes.toLocaleString('en-IN')} box)</span><br><span class="muted">${money(r.sellAmount)}</span></td>
+    <td>${money(r.avgSell)}</td>
+    <td style="color:${r.remainingQty<0?'var(--red)':'var(--ink)'};font-weight:650">${r.remainingQty.toLocaleString('en-IN')} <span class="muted">(${r.remainingBoxes.toLocaleString('en-IN')} box)</span></td>
+    <td style="color:${r.netPnl>=0?'var(--green)':'var(--red)'};font-weight:700">${r.netPnl>=0?'+':'−'}${money(Math.abs(r.netPnl))}</td>
+    <td><span class="pill ${r.netPnl<0||r.remainingQty<0?'red':''}">${esc(r.status)}</span></td>
+  </tr>`).join('')||`<tr><td colspan="8"><div class="empty">${emptyText}</div></td></tr>`}</tbody></table></div>`;
+}
+function stockPnlPage(){
+  const invRows=getStockCollection('invoice');
+  const chRows=getStockCollection('challan');
+  const invBuyQty=invRows.reduce((s,r)=>s+r.buyQty,0);
+  const invSellQty=invRows.reduce((s,r)=>s+r.sellQty,0);
+  const invBuyAmt=invRows.reduce((s,r)=>s+r.buyAmount,0);
+  const invSellAmt=invRows.reduce((s,r)=>s+r.sellAmount,0);
+  const invNet=invSellAmt-invBuyAmt;
+
+  const chBuyQty=chRows.reduce((s,r)=>s+r.buyQty,0);
+  const chSellQty=chRows.reduce((s,r)=>s+r.sellQty,0);
+  const chBuyAmt=chRows.reduce((s,r)=>s+r.buyAmount,0);
+  const chSellAmt=chRows.reduce((s,r)=>s+r.sellAmount,0);
+  const chNet=chSellAmt-chBuyAmt;
+
+  const invCards=`<div class="cards">
+    <div class="stat"><div class="stat-top">Invoice Buy Qty <span class="dot">↙</span></div><div class="stat-value">${invBuyQty.toLocaleString('en-IN')}</div><div class="stat-foot">Total ${money(invBuyAmt)}</div></div>
+    <div class="stat"><div class="stat-top">Invoice Sell Qty <span class="dot">↗</span></div><div class="stat-value">${invSellQty.toLocaleString('en-IN')}</div><div class="stat-foot">Total ${money(invSellAmt)}</div></div>
+    <div class="stat"><div class="stat-top">Invoice Balance <span class="dot">▤</span></div><div class="stat-value">${(invBuyQty-invSellQty).toLocaleString('en-IN')}</div><div class="stat-foot">Buy minus sell qty</div></div>
+    <div class="stat"><div class="stat-top">Invoice Net P&amp;L <span class="dot">◈</span></div><div class="stat-value" style="color:${invNet>=0?'var(--green)':'var(--red)'}">${invNet>=0?'+':'−'}${money(Math.abs(invNet))}</div><div class="stat-foot">Sell total minus purchase total</div></div>
+  </div>`;
+
+  const chCards=`<div class="cards">
+    <div class="stat"><div class="stat-top">Challan Buy Qty <span class="dot">↙</span></div><div class="stat-value">${chBuyQty.toLocaleString('en-IN')}</div><div class="stat-foot">Total ${money(chBuyAmt)}</div></div>
+    <div class="stat"><div class="stat-top">Challan Sell Qty <span class="dot">↗</span></div><div class="stat-value">${chSellQty.toLocaleString('en-IN')}</div><div class="stat-foot">Total ${money(chSellAmt)}</div></div>
+    <div class="stat"><div class="stat-top">Challan Balance <span class="dot">▤</span></div><div class="stat-value">${(chBuyQty-chSellQty).toLocaleString('en-IN')}</div><div class="stat-foot">Buy minus sell qty</div></div>
+    <div class="stat"><div class="stat-top">Challan Net P&amp;L <span class="dot">◈</span></div><div class="stat-value" style="color:${chNet>=0?'var(--green)':'var(--red)'}">${chNet>=0?'+':'−'}${money(Math.abs(chNet))}</div><div class="stat-foot">Sell total minus purchase total</div></div>
+  </div>`;
+
+  return head('Stock P&L Collection','Purchase vs Sales Invoice P&L and Challan Stock P&L')+
+    invCards+
+    panel('Invoice Stock Profit & Loss Ledger',stockLedgerTable(invRows,'No purchase or sales invoices recorded yet.'))+
+    chCards+
+    panel('Challan Stock Profit & Loss Ledger',stockLedgerTable(chRows,'No purchase or sales challans recorded yet.'));
+}
+function dashboard(){let income=total('income'),expense=total('expense'),balance=db.accounts.reduce((s,a)=>s+Number(a.balance),0);
+let months=['Aug','Sep','Oct','Nov','Dec','Jan'],vals=months.map((m,i)=>({m,inc: i===4?income*.75:income*(.08+i*.025),exp:i===4?expense*.8:expense*(.05+i*.025)}));
+let max=Math.max(1,...vals.flatMap(v=>[v.inc,v.exp]));
+let bars=vals.map(v=>`<div class="bar-col"><div style="display:flex;gap:4px;align-items:end;height:150px"><div class="bar" style="height:${Math.max(3,v.inc/max*145)}px"></div><div class="bar alt" style="height:${Math.max(3,v.exp/max*145)}px"></div></div>${v.m}</div>`).join('');
+let recent=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+return head('Dashboard','Your financial overview',`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="openQuickTransaction('income')">＋ Add income</button><button class="primary" onclick="openQuickTransaction('expense')">＋ Add expense</button></div>`)+
+`<div class="cards"><div class="stat"><div class="stat-top">Total balance <span class="dot">₹</span></div><div class="stat-value">${money(balance)}</div><div class="stat-foot">Across all accounts</div></div><div class="stat"><div class="stat-top">Income <span class="dot">↗</span></div><div class="stat-value">${money(income)}</div><div class="stat-foot">Recorded income</div></div><div class="stat"><div class="stat-top">Expenses <span class="dot">↘</span></div><div class="stat-value">${money(expense)}</div><div class="stat-foot">Recorded expenses</div></div><div class="stat"><div class="stat-top">Net profit / loss <span class="dot">◈</span></div><div class="stat-value" style="color:${income-expense>=0?'var(--green)':'var(--red)'}">${money(income-expense)}</div><div class="stat-foot">Income minus expenses</div></div></div>
+<div class="grid-two">${panel('Income & Expense',`<div class="chart-area">${bars}</div><div class="legend"><span><i style="background:#83d5dc"></i>Income</span><span><i style="background:#f1b36e"></i>Expense</span></div>`)}${panel('Expense breakdown',`<div class="ring-wrap"><div class="ring"></div><div class="ring-legend"><div><span class="legend-dot" style="background:var(--teal)"></span>Recorded expenses<b>${money(expense)}</b></div><div><span class="legend-dot" style="background:#f1b36e"></span>Other / planned<b>${money(0)}</b></div></div></div>`)}</div>
+<div class="grid-two">${panel('Bank Accounts',db.accounts.filter(a=>['cash','bank','credit'].includes(a.type)).map(a=>`<div class="list-row"><div class="list-icon">${a.type==='cash'?'▣':a.type==='credit'?'▤':'▥'}</div><div class="list-info"><strong>${esc(a.name)}</strong><small>${a.type==='cash'?'Cash':a.type==='credit'?'Credit card':'Bank account'}</small></div><div class="amount">${money(a.balance)}</div></div>`).join('')||'<div class="empty">No accounts yet</div>',`<button class="secondary" onclick="setPage('bank')">View all</button>`)}${panel('Recent Transactions',recent.map(t=>`<div class="list-row"><div class="list-icon">${t.type==='income'?'↗':'↘'}</div><div class="list-info"><strong>${esc(t.title)}</strong><small>${esc(t.date)} · ${esc(acc(t.account)?.name||'Account')}</small></div><div class="amount" style="color:${t.type==='income'?'var(--green)':'var(--red)'}">${t.type==='income'?'+':'−'}${money(t.amount)}</div></div>`).join('')||'<div class="empty">No transactions yet</div>',`<button class="secondary" onclick="setPage('transactions')">See all</button>`)}</div>`}
+function accountRows(type){let list=db.accounts.filter(a=>type==='all'?true:a.type===type);return list.map(a=>`<div class="list-row"><div class="list-icon">${a.type==='cash'?'▣':a.type==='credit'?'▤':a.type==='equity'?'◫':'▥'}</div><div class="list-info"><strong>${esc(a.name)}</strong><small>${a.type==='cash'?'Cash on hand':a.type==='bank'?'Bank account':a.type==='credit'?'Credit card':'Equity / custom account'}</small></div><div class="amount">${money(a.balance)}</div><div class="row-actions"><button class="small-btn" onclick="editAccount('${a.id}')">Edit</button><button class="small-btn" onclick="deleteAccount('${a.id}')">Delete</button></div></div>`).join('')||'<div class="empty"><div class="empty-ico">▤</div>No accounts found. Add your first account.</div>'}
+function accountsPage(type){let isBank=type==='bank';return head(isBank?'Bank Accounts':'Custom Accounts',isBank?'Manage cash, bank and credit accounts':'Manage your own ledger accounts',`<button class="primary" onclick="accountForm('${isBank?'bank':'equity'}')">＋ Add account</button>`)+panel(isBank?'Account balances':'Custom ledger accounts',`<div class="list">${accountRows(isBank?'all':'equity')}</div>`)}
+function journalPage(){return head('Journal Vouchers','Create balanced debit and credit entries',`<button class="primary" onclick="openJournal()">＋ New voucher</button>`)+panel('Voucher history',transactionsTable(db.transactions.filter(t=>t.kind==='journal')))}
+function transactionsTable(items){return `<div class="table-wrap"><table class="table"><thead><tr><th>DATE</th><th>DESCRIPTION</th><th>ACCOUNT</th><th>TYPE</th><th>AMOUNT</th><th>ACTION</th></tr></thead><tbody>${items.map(t=>`<tr><td>${esc(t.date)}</td><td><b>${esc(t.title)}</b><br><span class="muted">${esc(t.notes||'')}</span></td><td>${esc(acc(t.account)?.name||'—')}</td><td><span class="pill ${t.type==='expense'?'red':''}">${t.type}</span></td><td>${money(t.amount)}</td><td><button type="button" class="small-btn" data-delete-transaction="${esc(t.id)}">Delete</button></td></tr>`).join('')||`<tr><td colspan="6"><div class="empty">No transactions found.</div></td></tr>`}</tbody></table></div>`}
+function allTransactions(){
+  const {statsHtml,tableHtml}=renderAllTxnParts();
+  const toolbar=`<div class="toolbar">
+    <select id="txnFilter" aria-label="Filter ledger" onchange="txnFilter=this.value;updateAllTransactionsView()">
+      <option value="all" ${txnFilter==='all'?'selected':''}>All Ledgers</option>
+      <option value="transaction" ${txnFilter==='transaction'?'selected':''}>Income / Expense</option>
+      <option value="journal" ${txnFilter==='journal'?'selected':''}>Journal Vouchers</option>
+      <option value="sales-invoice" ${txnFilter==='sales-invoice'?'selected':''}>Sales Invoices</option>
+      <option value="sales-challan" ${txnFilter==='sales-challan'?'selected':''}>Sales Challans</option>
+      <option value="purchase-invoice" ${txnFilter==='purchase-invoice'?'selected':''}>Purchase Invoices</option>
+      <option value="purchase-challan" ${txnFilter==='purchase-challan'?'selected':''}>Purchase Challans</option>
+      <option value="loan" ${txnFilter==='loan'?'selected':''}>Loans &amp; Advances</option>
+    </select>
+    <input type="search" id="txnSearch" value="${esc(txnSearch)}" placeholder="Search party, item, number..." oninput="txnSearch=this.value;updateAllTransactionsView()">
+  </div>`;
+  return head('All Transactions','Combined record of all ledgers — income, expense, journal, invoices, challans & loans',`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="openQuickTransaction('income')">＋ Add income</button><button class="primary" onclick="openQuickTransaction('expense')">＋ Add expense</button><button class="secondary" onclick="openJournal()">＋ Journal voucher</button></div>`)+
+    `<div id="allTxnStats">${statsHtml}</div>`+
+    panel('Combined Ledger History',`<div id="allTxnTable">${tableHtml}</div>`,toolbar);
+}
+function loansPage(){return head('Loans & Advances','Track money lent and money borrowed',`<button class="primary" onclick="loanForm()">＋ New loan</button>`)+panel('Loans & advances',`<div class="table-wrap"><table class="table"><thead><tr><th>DATE</th><th>CONTACT / PARTY</th><th>DETAILS</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>${db.loans.map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(l.party)}</td><td>${esc(l.note)}</td><td>${esc(l.type)}</td><td>${money(l.amount)}</td><td><button type="button" class="small-btn" data-delete-loan="${esc(l.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6"><div class="empty"><div class="empty-ico">💳</div>You do not have any loans or advances yet.</div></td></tr>'}</tbody></table></div>`)}
+function settingsPage(){return head('Settings & Backup','Your information is stored in this browser')+panel('Data backup',`<p class="muted">Export a JSON backup to keep a copy of your accounts and transactions. Import a previous backup to restore your data on this device.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" onclick="exportData()">⇩ Export backup</button><label class="secondary">↑ Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"></label><button class="secondary" onclick="resetDemo()">Restore sample data</button></div>`)+panel('About LedgerFlow',`<p class="muted">A simple, mobile-friendly bookkeeping website. Data is saved locally in your browser using localStorage. Clearing browser data may remove it, so export backups regularly.</p>`)}
+function documentsPage(kind){
+ const [direction,docType]=kind.split('-'); const isSale=direction==='sales';
+ const title=(isSale?'Sales Book':'Purchase Book')+' — '+(docType==='invoice'?'Invoice':'Challan');
+ if(!Array.isArray(db.documents))db.documents=[];
+ const items=db.documents.filter(d=>d.direction===direction&&d.docType===docType).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ return head(title,`Manage ${direction} ${docType}s`, `<button class="primary" onclick="openDocumentForm('${direction}','${docType}')">＋ New ${docType}</button>`)+panel(title,`<div class="table-wrap"><table class="table"><thead><tr><th>DATE</th><th>NUMBER</th><th>${isSale?'CUSTOMER':'SUPPLIER'}</th><th>ITEM / DETAILS</th><th>QTY</th><th>BOXES</th><th>QTY / BOX</th><th>AMOUNT</th><th>ACTION</th></tr></thead><tbody>${items.map(d=>`<tr><td>${esc(d.date)}</td><td><b>${esc(d.number)}</b></td><td>${esc(d.party)}</td><td>${esc(d.item)}<br><span class="muted">${esc(d.notes||'')}</span></td><td>${Number(d.qty||0).toLocaleString('en-IN')}</td><td>${Number(d.boxes||0).toLocaleString('en-IN')}</td><td><b>${formatQtyPerBox(d.qty,d.boxes)}</b></td><td>${money(d.amount)}</td><td><div class="row-actions"><button type="button" class="small-btn" data-print-document="${esc(d.id)}">Print</button><button type="button" class="small-btn" data-delete-document="${esc(d.id)}">Delete</button></div></td></tr>`).join('')||`<tr><td colspan="9"><div class="empty">No ${docType}s recorded yet.</div></td></tr>`}</tbody></table></div>`);
+}
+function openDocumentForm(direction,docType){
+ const isSale=direction==='sales'; const label=isSale?'Customer':'Supplier';
+ modal(`New ${direction==='sales'?'Sales':'Purchase'} ${docType==='invoice'?'Invoice':'Challan'}`,`<form id="documentForm" class="form-grid">
+ <div class="field"><label>Date *</label><input type="date" name="date" value="${new Date().toISOString().slice(0,10)}" required></div>
+ <div class="field"><label>${docType==='invoice'?'Invoice':'Challan'} number *</label><input name="number" required placeholder="e.g. ${isSale?(docType==='invoice'?'SI':'SC'):(docType==='invoice'?'PI':'PC')}-001"></div>
+ <div class="field full"><label>${label} name *</label><input name="party" required placeholder="Enter ${label.toLowerCase()} name"></div>
+ <div class="field full"><label>Item / Product *</label><input name="item" required placeholder="Fabric / goods description"></div>
+ <div class="field"><label>Quantity *</label><input type="number" name="qty" min="0.01" step="0.01" required placeholder="e.g. 50000"></div>
+ <div class="field"><label>Number of boxes</label><input type="number" name="boxes" min="0" step="1" value="0" placeholder="e.g. 100"></div>
+ <div class="field"><label>Qty per box (auto)</label><input type="text" name="qtyPerBox" value="—" readonly style="background:#f6f8fa;font-weight:700"></div>
+ <div class="field"><label>Rate (₹) *</label><input type="number" name="rate" min="0" step="0.01" required></div>
+ <div class="field full"><label>Total amount (₹)</label><input type="number" name="amount" min="0" step="0.01" readonly></div>
+ <div class="field full"><label>Notes</label><textarea name="notes" rows="2"></textarea></div>
+ <div class="field full"><div class="form-actions"><button type="button" class="secondary" onclick="document.getElementById('modal').remove()">Cancel</button><button type="button" class="primary" onclick="saveDocumentEntry('${direction}','${docType}')">Save ${docType}</button></div></div></form>`);
+ const form=document.getElementById('documentForm');
+ const calc=()=>{
+   const q=Number(form.elements.qty.value||0);
+   const b=Number(form.elements.boxes.value||0);
+   const r=Number(form.elements.rate.value||0);
+   form.elements.amount.value=(q*r).toFixed(2);
+   form.elements.qtyPerBox.value=b>0?`${formatQtyPerBox(q,b)} per box`:'—';
+ };
+ form.elements.qty.addEventListener('input',calc);
+ form.elements.boxes.addEventListener('input',calc);
+ form.elements.rate.addEventListener('input',calc);
+}
+function saveDocumentEntry(direction,docType){
+ const form=document.getElementById('documentForm');
+ if(!form){toast('Form not found. Please reopen it.');return;}
+ if(!form.checkValidity()){form.reportValidity();return;}
+ const f=new FormData(form);
+ const qty=Number(f.get('qty')||0);
+ const boxes=Number(f.get('boxes')||0);
+ const rate=Number(f.get('rate')||0);
+ const record={
+   id:'d'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+   direction,docType,
+   date:String(f.get('date')||''),
+   number:String(f.get('number')||'').trim(),
+   party:String(f.get('party')||'').trim(),
+   item:String(f.get('item')||'').trim(),
+   qty,
+   boxes,
+   qtyPerBox:boxes>0?Number((qty/boxes).toFixed(2)):0,
+   rate,
+   amount:qty*rate,
+   notes:String(f.get('notes')||'')
+ };
+ if(!record.date||!record.number||!record.party||!record.item||qty<=0||rate<0){
+   toast('Please fill all required fields correctly');return;
+ }
+ const previous=Array.isArray(db.documents)?db.documents:[];
+ db.documents=[...previous,record];
+ if(!save()){
+   db.documents=previous;
+   return;
+ }
+ const modalEl=document.getElementById('modal');
+ if(modalEl)modalEl.remove();
+ render();
+ toast((docType==='invoice'?'Invoice':'Challan')+' saved successfully');
+}
+window.deleteDocument = function(id){
+ if(!Array.isArray(db.documents))db.documents=[];
+ const targetId=String(id ?? '');
+ const index=db.documents.findIndex(d=>String(d.id ?? '')===targetId);
+ if(index<0){toast('This invoice / challan was not found.');return;}
+ let confirmed=true;
+ try{confirmed=window.confirm('Are you sure you want to delete this sales/purchase document?');}catch(e){confirmed=true;}
+ if(!confirmed)return;
+ const removed=db.documents.splice(index,1)[0];
+ if(!save()){
+   db.documents.splice(index,0,removed);
+   return;
+ }
+ render();
+ toast('Invoice / challan deleted successfully');
+};
+function printDocument(id){
+ const d=(db.documents||[]).find(x=>String(x.id)===String(id)); if(!d)return;
+ const isSale=d.direction==='sales', kind=d.docType==='invoice'?'Invoice':'Delivery Challan';
+ const w=window.open('','_blank','width=850,height=700'); if(!w){toast('Please allow pop-ups to print');return}
+ w.document.write(`<!doctype html><html><head><title>${kind} ${esc(d.number)}</title><style>
+ body{font:14px Arial,sans-serif;color:#222;padding:36px}h1{margin:0 0 6px;font-size:26px}
+ .muted{color:#666}.top{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:18px}
+ .box{margin:24px 0;padding:14px;border:1px solid #ddd}table{width:100%;border-collapse:collapse;margin-top:22px}
+ th,td{padding:12px;border:1px solid #ddd;text-align:left}th{background:#f3f5f6}
+ .total{text-align:right;font-size:19px;font-weight:bold;margin-top:20px}.notes{margin-top:24px}
+ @media print{button{display:none}}
+ </style></head><body><div class="top"><div><h1>${isSale?'Sales':'Purchase'} ${kind}</h1><div class="muted">LedgerFlow — Accounts & Finance</div></div><div><b>No:</b> ${esc(d.number)}<br><b>Date:</b> ${esc(d.date)}</div></div>
+ <div class="box"><b>${isSale?'Customer':'Supplier'}:</b> ${esc(d.party)}</div>
+ <table><thead><tr><th>Item / Product</th><th>Quantity</th><th>Number of boxes</th><th>Qty / Box</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr><td>${esc(d.item)}</td><td>${Number(d.qty||0).toLocaleString('en-IN')}</td><td>${Number(d.boxes||0).toLocaleString('en-IN')}</td><td>${formatQtyPerBox(d.qty,d.boxes)}</td><td>${money(d.rate)}</td><td>${money(d.amount)}</td></tr></tbody></table>
+ <div class="total">Total: ${money(d.amount)}</div>${d.notes?`<div class="notes"><b>Notes:</b> ${esc(d.notes)}</div>`:''}
+ <script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.close();
+}
+function render(){const main=document.getElementById('main');main.innerHTML=({dashboard,bank:()=>accountsPage('bank'),custom:()=>accountsPage('custom'),journal:journalPage,transactions:allTransactions,loans:loansPage,settings:settingsPage,'sales-invoice':()=>documentsPage('sales-invoice'),'sales-challan':()=>documentsPage('sales-challan'),'purchase-invoice':()=>documentsPage('purchase-invoice'),'purchase-challan':()=>documentsPage('purchase-challan'),'stock-pnl':stockPnlPage}[page]||dashboard)();document.getElementById('fab').style.display=['dashboard','bank','custom','journal','loans','transactions'].includes(page)?'block':'none'}
+function modal(title,body){let old=document.getElementById('modal');if(old)old.remove();let d=document.createElement('div');d.id='modal';d.style.cssText='position:fixed;inset:0;background:#10182066;z-index:30;display:grid;place-items:center;padding:14px';d.innerHTML=`<div style="background:#fff;border-radius:16px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 15px 55px #0003"><div class="panel-head"><h2>${title}</h2><button class="small-btn" onclick="document.getElementById('modal').remove()">✕</button></div>${body}</div>`;document.body.appendChild(d)}
+function accountForm(type,id){let a=id?acc(id):{name:'',balance:0,type};modal(id?'Edit account':'Add account',`<form id="accountForm" class="form-grid"><div class="field full"><label>Account name *</label><input name="name" required value="${esc(a.name)}" placeholder="e.g. Current account"></div><div class="field"><label>Account type</label><select name="type"><option value="cash" ${a.type==='cash'?'selected':''}>Cash</option><option value="bank" ${a.type==='bank'?'selected':''}>Bank</option><option value="credit" ${a.type==='credit'?'selected':''}>Credit card</option><option value="equity" ${a.type==='equity'?'selected':''}>Custom / Equity</option></select></div><div class="field"><label>Opening balance (₹)</label><input type="number" step=".01" name="balance" value="${a.balance}"></div><div class="field full"><div class="form-actions"><button type="button" class="secondary" onclick="document.getElementById('modal').remove()">Cancel</button><button class="primary">Save account</button></div></div></form>`);document.getElementById('accountForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),data={name:f.get('name').trim(),type:f.get('type'),balance:Number(f.get('balance')||0)};if(id)Object.assign(acc(id),data);else db.accounts.push({id:'a'+Date.now(),...data});save();document.getElementById('modal').remove();render();toast('Account saved')}}
+function editAccount(id){accountForm(acc(id).type,id)}function deleteAccount(id){if(db.transactions.some(t=>t.account===id)){toast('Account has transactions; cannot delete');return}if(confirm('Delete this account?')){db.accounts=db.accounts.filter(a=>a.id!==id);save();render()}}
+function openJournal(){let options=db.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');modal('New Journal Voucher',`<form id="journalForm"><div class="form-grid"><div class="field"><label>Date *</label><input type="date" name="date" value="${new Date().toISOString().slice(0,10)}" required></div><div class="field"><label>Title *</label><input name="title" required placeholder="e.g. Office purchase"></div></div><div class="section-title">Entries</div><div id="entries"><div class="entry-box"><div class="entry-head">Entry 1</div><div class="entry-grid"><div class="field"><label>Account</label><select name="account" required>${options}</select></div><div class="field"><label>Amount (₹)</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field"><label>Type</label><select name="type"><option value="expense">Debit / Expense</option><option value="income">Credit / Income</option></select></div><button type="button" class="small-btn" onclick="this.closest('.entry-box').remove()">✕</button></div></div></div><button type="button" class="secondary" onclick="addEntry()">＋ Add account entry</button><div class="field" style="margin-top:14px"><label>Notes</label><textarea name="notes" rows="2" placeholder="Optional notes"></textarea></div><div class="form-actions"><button type="button" class="secondary" onclick="document.getElementById('modal').remove()">Cancel</button><button class="primary">Save voucher</button></div></form>`);document.getElementById('journalForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),entries=[...document.querySelectorAll('#entries .entry-box')].map(box=>({account:box.querySelector('[name=account]').value,amount:Number(box.querySelector('[name=amount]').value),type:box.querySelector('[name=type]').value}));if(!entries.length||entries.some(x=>!x.amount||x.amount<=0)){toast('Enter valid amounts for all entries');return}let id='t'+Date.now();entries.forEach((x,i)=>{let a=acc(x.account);if(a)a.balance+=x.type==='income'?x.amount:-x.amount;db.transactions.push({id:id+'_'+i,date:f.get('date'),title:f.get('title'),account:x.account,type:x.type,amount:x.amount,notes:f.get('notes'),kind:'journal'})});save();document.getElementById('modal').remove();render();toast('Voucher saved')}}
+
+function openQuickTransaction(type){
+  let options=db.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  let label=type==='expense'?'Add Expense':'Add Income';
+  modal(label,`<form id="quickTransactionForm" class="form-grid">
+    <div class="field"><label>Date *</label><input type="date" name="date" value="${new Date().toISOString().slice(0,10)}" required></div>
+    <div class="field"><label>Amount (₹) *</label><input type="number" name="amount" min=".01" step=".01" placeholder="0.00" required></div>
+    <div class="field full"><label>${type==='expense'?'Expense':'Income'} title *</label><input name="title" required placeholder="${type==='expense'?'e.g. Office rent, groceries, purchase':'e.g. Product sale, salary, commission'}"></div>
+    <div class="field"><label>Account *</label><select name="account" required>${options}</select></div>
+    <div class="field"><label>Category</label><input name="category" placeholder="${type==='expense'?'e.g. Food, Travel, Purchase':'e.g. Sales, Service, Other'}"></div>
+    <div class="field full"><label>Notes</label><textarea name="notes" rows="2" placeholder="Optional notes"></textarea></div>
+    <div class="field full"><div class="form-actions"><button type="button" class="secondary" onclick="document.getElementById('modal').remove()">Cancel</button><button class="primary">Save ${type}</button></div></div>
+  </form>`);
+  document.getElementById('quickTransactionForm').onsubmit=e=>{
+    e.preventDefault();
+    let f=new FormData(e.target),amount=Number(f.get('amount')),accountId=f.get('account');
+    if(!amount||amount<=0||!acc(accountId)){toast('Please enter valid transaction details');return}
+    let account=acc(accountId);
+    account.balance += type==='income'?amount:-amount;
+    db.transactions.push({id:'t'+Date.now(),date:f.get('date'),title:f.get('title').trim(),account:accountId,type,amount,notes:[f.get('category'),f.get('notes')].filter(Boolean).join(' · '),kind:'quick'});
+    save();document.getElementById('modal').remove();render();toast(type==='expense'?'Expense added successfully':'Income added successfully');
+  };
+}
+
+function addEntry(){let options=db.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');let box=document.createElement('div');box.className='entry-box';box.innerHTML=`<div class="entry-head">Additional entry <button type="button" class="small-btn" onclick="this.closest('.entry-box').remove()">Remove</button></div><div class="entry-grid"><div class="field"><label>Account</label><select name="account">${options}</select></div><div class="field"><label>Amount (₹)</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field"><label>Type</label><select name="type"><option value="expense">Debit / Expense</option><option value="income">Credit / Income</option></select></div></div>`;document.getElementById('entries').appendChild(box)}
+function loanForm(){modal('New Loan / Advance',`<form id="loanForm" class="form-grid"><div class="field"><label>Date *</label><input type="date" name="date" value="${new Date().toISOString().slice(0,10)}" required></div><div class="field"><label>Type</label><select name="type"><option>Loan given / Advance paid</option><option>Loan received / Advance receipt</option></select></div><div class="field"><label>Contact / Party *</label><input name="party" required></div><div class="field"><label>Amount (₹) *</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field full"><label>Details</label><input name="note" placeholder="Optional description"></div><div class="field full"><div class="form-actions"><button type="button" class="secondary" onclick="document.getElementById('modal').remove()">Cancel</button><button class="primary">Save loan</button></div></div></form>`);document.getElementById('loanForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.loans.push({id:'l'+Date.now(),date:f.get('date'),type:f.get('type'),party:f.get('party'),amount:Number(f.get('amount')),note:f.get('note')});save();document.getElementById('modal').remove();render();toast('Loan saved')}}
+
+window.deleteLoan = function(id){
+  if(!Array.isArray(db.loans))db.loans=[];
+  const targetId=String(id??'');
+  const index=db.loans.findIndex(x=>String(x.id??'')===targetId);
+  if(index<0){toast('This loan entry was not found.');return;}
+  let confirmed=true;
+  try{confirmed=window.confirm('Delete this loan entry?');}catch(e){confirmed=true;}
+  if(!confirmed)return;
+  const removed=db.loans.splice(index,1)[0];
+  if(!save()){db.loans.splice(index,0,removed);return;}
+  render();
+  toast('Loan entry deleted successfully');
+};
+window.deleteTransaction = function(id){
+  if(!Array.isArray(db.transactions))db.transactions=[];
+  const targetId=String(id??'');
+  const index=db.transactions.findIndex(t=>String(t.id??'')===targetId);
+  if(index<0){toast('This transaction was not found.');return;}
+  let confirmed=true;
+  try{confirmed=window.confirm('Delete this transaction? Account balance will not be recalculated automatically.');}catch(e){confirmed=true;}
+  if(!confirmed)return;
+  const removed=db.transactions.splice(index,1)[0];
+  if(!save()){db.transactions.splice(index,0,removed);return;}
+  render();
+  toast('Transaction deleted successfully');
+};
+
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ledgerflow-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')}
+function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.accounts)||!Array.isArray(x.transactions))throw 0;if(!Array.isArray(x.loans))x.loans=[];if(!Array.isArray(x.documents))x.documents=[];db=x;save();render();toast('Backup restored')}catch(err){toast('Invalid backup file')}};r.readAsText(file)}
+function resetDemo(){if(confirm('Replace current data with sample data?')){db=structuredClone(seed);save();render();toast('Sample data restored')}}
+document.getElementById('main').addEventListener('click',e=>{
+  const prnDoc=e.target.closest('[data-print-document]');
+  if(prnDoc){printDocument(prnDoc.dataset.printDocument);return;}
+  const delDoc=e.target.closest('[data-delete-document]');
+  if(delDoc){window.deleteDocument(delDoc.dataset.deleteDocument);return;}
+  const delTxn=e.target.closest('[data-delete-transaction]');
+  if(delTxn){window.deleteTransaction(delTxn.dataset.deleteTransaction);return;}
+  const delLoan=e.target.closest('[data-delete-loan]');
+  if(delLoan){window.deleteLoan(delLoan.dataset.deleteLoan);return;}
+});
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>setPage(n.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('refreshBtn').onclick=()=>{render();toast('Dashboard refreshed')};
+document.getElementById('exportBtn').onclick=exportData;
+document.getElementById('fab').onclick=()=>{if(page==='bank')accountForm('bank');else if(page==='custom')accountForm('equity');else if(page==='loans')loanForm();else if(page==='sales-invoice')openDocumentForm('sales','invoice');else if(page==='sales-challan')openDocumentForm('sales','challan');else if(page==='purchase-invoice')openDocumentForm('purchase','invoice');else if(page==='purchase-challan')openDocumentForm('purchase','challan');else openQuickTransaction('expense')};
+render();
+</script>
+</body></html>
